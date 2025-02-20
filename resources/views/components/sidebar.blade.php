@@ -1,8 +1,8 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <div class="app-brand demo">
         <a href="{{ route('home') }}" class="app-brand-link">
-            <img src="{{ asset('logo-black.png') }}" alt="{{ config('app.name') }}" width="35">
-            <span class="app-brand-text demo text-black fw-bolder ms-2">{{ config('app.name') }}</span>
+            <img src="{{ asset('logo_fakultas_psi.png') }}" alt="{{ config('app.name') }}" width="35">
+            <span class="app-brand-text demo text-black fw-bolder ms-2">UNISBA</span>
         </a>
 
         <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">

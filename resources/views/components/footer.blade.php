@@ -5,8 +5,7 @@
             <script>
                 document.write(new Date().getFullYear());
             </script>
-            , {{ __('footer.made_by') }}
-            <a href="https://github.com/404NotFoundIndonesia" target="_blank" class="footer-link fw-bolder">404 Not Found Indonesia</a>
+            Fakultas Psikologi
         </div>
     </div>
 </footer>

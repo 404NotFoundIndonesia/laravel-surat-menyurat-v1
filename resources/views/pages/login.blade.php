@@ -67,10 +67,13 @@
                     <!-- Logo -->
                     <div class="app-brand justify-content-center">
                         <a href="{{ route('home') }}" class="app-brand-link gap-2">
-                            <img src="{{ asset('logo-black.png') }}" alt="{{ config('app.name') }}" srcset="" width="75px">
+                            <img src="{{ asset('logo_fakultas_psi.png') }}" width="75px">
                         </a>
                     </div>
-
+                    <div style="text-align: center">
+                        <h5 class="card-title fw-bold mb-1" style="letter-spacing: 2px; color: #1F58A5;">PORTAL SURAT ELEKTRONIK</h5>
+                        <p class="card-text mb-2 h4" style="color: #FF9300;">Fakultas Psikologi UNISBA</p>
+                    </div>
                     <form id="formAuthentication" class="mb-3" action="{{ route('login') }}" method="POST">
                         @csrf
                         <div class="mb-3">
