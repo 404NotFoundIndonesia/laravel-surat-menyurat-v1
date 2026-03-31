@@ -26,19 +26,19 @@ class ConfigSeeder extends Seeder
             ],
             [
                 'code' => 'app_name',
-                'value' => 'Aplikasi Surat Menyurat',
+                'value' => 'sisurel-fapsi',
             ],
             [
                 'code' => 'institution_name',
-                'value' => '404nfid',
+                'value' => 'Fakultas Psikologi UNISBA',
             ],
             [
                 'code' => 'institution_address',
-                'value' => 'Jl. Padat Karya',
+                'value' => 'Jl. Tamansari No.1, Tamansari, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40116',
             ],
             [
                 'code' => 'institution_phone',
-                'value' => '082121212121',
+                'value' => '0818171172',
             ],
             [
                 'code' => 'institution_email',
@@ -50,7 +50,7 @@ class ConfigSeeder extends Seeder
             ],
             [
                 'code' => 'pic',
-                'value' => 'M. Iqbal Effendi',
+                'value' => 'faizalyagami',
             ],
         ]);
     }

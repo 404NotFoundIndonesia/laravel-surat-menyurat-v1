@@ -24,11 +24,11 @@ class LetterFactory extends Factory
             'from' => $this->faker->name('male'),
             'to' => $this->faker->name('female'),
             'letter_date' => $this->faker->date(),
-            'received_date'=> $this->faker->date(),
+            'received_date' => $this->faker->date(),
             'description' => $this->faker->sentence(7),
             'note' => $this->faker->sentence(3),
             'type' => $this->faker->randomElement([LetterType::INCOMING->type(), LetterType::OUTGOING->type()]),
-            'classification_code' => 'ADM',
+            'classification_code' => 'A.01',
             'user_id' => 1,
         ];
     }
