@@ -30,6 +30,7 @@ class UpdateLetterRequest extends FormRequest
             'description' => __('model.letter.description'),
             'note' => __('model.letter.note'),
             'classification_code' => __('model.letter.classification_code'),
+            'gdrive_link' => __('model.letter.gdrive_link')
         ];
     }
 
@@ -50,6 +51,7 @@ class UpdateLetterRequest extends FormRequest
             'description' => ['required'],
             'note' => ['nullable'],
             'classification_code' => ['required'],
+            'gdrive_link' => ['nullable', 'url']
         ];
     }
 }

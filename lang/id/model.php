@@ -12,6 +12,7 @@ return [
         'note' => 'Keterangan',
         'dispose' => 'Disposisi Surat',
         'attachment' => 'Lampiran',
+        'gdrive_link' => 'Link Gdrive (Alternatif)',
         'status' => [
             'all' => 'Semua',
             'disposed' => 'Ada Disposisi',

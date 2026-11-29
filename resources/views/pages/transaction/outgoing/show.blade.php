@@ -1,8 +1,7 @@
 @extends('layout.main')
 
 @section('content')
-    <x-breadcrumb
-        :values="[__('menu.transaction.menu'), __('menu.transaction.outgoing_letter'), __('menu.general.view')]">
+    <x-breadcrumb :values="[__('menu.transaction.menu'), __('menu.transaction.outgoing_letter'), __('menu.general.view')]">
     </x-breadcrumb>
 
     <x-letter-card :letter="$data">
@@ -41,8 +40,17 @@
 
                 <dt class="col-sm-3">{{ __('model.general.updated_at') }}</dt>
                 <dd class="col-sm-9">{{ $data->formatted_updated_at }}</dd>
+
+                @if ($data->gdrive_link)
+                    <dt class="col-sm-3">{{ __('model.letter.gdrive_link') }}</dt>
+                    <dd class="col-sm-9">
+                        <a href="{{ $data->gdrive_link }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="bx bx-link-external"></i> Buka Surat di Google Drive
+                        </a>
+                    </dd>
+                @endif
+
             </dl>
         </div>
     </x-letter-card>
-
 @endsection

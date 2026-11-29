@@ -27,7 +27,8 @@
                 <div class="col-sm-12 col-12 col-md-12 col-lg-12">
                     <x-input-textarea-form name="description" :label="__('model.letter.description')" />
                 </div>
-                <div class="col-sm-12 col-12 col-md-6 col-lg-4">
+                <!-- 1. Kode Klasifikasi -->
+                <div class="col-sm-12 col-12 col-md-6 col-lg-3">
                     <div class="mb-3">
                         <label for="classification_code"
                             class="form-label">{{ __('model.letter.classification_code') }}</label>
@@ -42,15 +43,32 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-sm-12 col-12 col-md-6 col-lg-4">
+
+                <!-- 2. Note -->
+                <div class="col-sm-12 col-12 col-md-6 col-lg-3">
                     <x-input-form name="note" :label="__('model.letter.note')" />
                 </div>
-                <div class="col-sm-12 col-12 col-md-6 col-lg-4">
+
+                <!-- 3. Upload File Lampiran (Server) -->
+                <div class="col-sm-12 col-12 col-md-6 col-lg-3">
                     <div class="mb-3">
                         <label for="attachments" class="form-label">{{ __('model.letter.attachment') }}</label>
                         <input type="file" class="form-control @error('attachments') is-invalid @enderror"
                             id="attachments" name="attachments[]" multiple />
                         <span class="error invalid-feedback">{{ $errors->first('attachments') }}</span>
+                    </div>
+                </div>
+
+                <!-- 4. Link GDrive (Alternatif Memory Server) -->
+                <div class="col-sm-12 col-12 col-md-6 col-lg-3">
+                    <div class="mb-3">
+                        <label for="gdrive_link" class="form-label">{{ __('model.letter.gdrive_link') }}</label>
+                        <input type="url" class="form-control @error('gdrive_link') is-invalid @enderror"
+                            id="gdrive_link" name="gdrive_link" value="{{ old('gdrive_link') }}"
+                            placeholder="https://drive.google.com/..." />
+                        <span class="error invalid-feedback">{{ $errors->first('gdrive_link') }}</span>
+                        <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">*Gunakan link agar tidak
+                            membebani server</small>
                     </div>
                 </div>
             </div>
