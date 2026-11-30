@@ -30,7 +30,8 @@ class Letter extends Model
         'type',
         'classification_code',
         'user_id',
-        'gdrive_link'
+        'gdrive_link',
+        'updated_by'
     ];
 
     /**
@@ -154,5 +155,10 @@ class Letter extends Model
     public function attachments(): HasMany
     {
         return $this->hasMany(Attachment::class, 'letter_id', 'id');
+    }
+
+    public function editor()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
     }
 }

@@ -128,7 +128,7 @@ class IncomingLetterController extends Controller
     public function show(Letter $incoming): View
     {
         return view('pages.transaction.incoming.show', [
-            'data' => $incoming->load(['classification', 'user', 'attachments']),
+            'data' => $incoming->load(['classification', 'user', 'editor', 'attachments.user']),
         ]);
     }
 
@@ -156,7 +156,10 @@ class IncomingLetterController extends Controller
     public function update(UpdateLetterRequest $request, Letter $incoming): RedirectResponse
     {
         try {
-            $incoming->update($request->validated());
+            $incoming->update(array_merge($request->validated(), [
+                'updated_by' => auth()->user()->id
+            ]));
+
             if ($request->hasFile('attachments')) {
                 foreach ($request->attachments as $attachment) {
                     $extension = $attachment->getClientOriginalExtension();

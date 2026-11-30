@@ -28,6 +28,8 @@ return new class extends Migration
             $table->string('classification_code');
             $table->foreign('classification_code')->references('code')->on('classifications');
             $table->foreignId('user_id')->constrained('users')->cascadeOnUpdate();
+
+            $table->foreignId('updated_by')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamps();
         });
     }

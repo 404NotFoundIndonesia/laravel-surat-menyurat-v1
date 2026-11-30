@@ -41,16 +41,45 @@
                 <dt class="col-sm-3">{{ __('model.general.updated_at') }}</dt>
                 <dd class="col-sm-9">{{ $data->formatted_updated_at }}</dd>
 
+                {{-- ========================================== --}}
+                {{-- TAMBAHAN: Tampilkan Link GDrive & Pembuatnya --}}
+                {{-- ========================================== --}}
                 @if ($data->gdrive_link)
                     <dt class="col-sm-3">{{ __('model.letter.gdrive_link') }}</dt>
                     <dd class="col-sm-9">
                         <a href="{{ $data->gdrive_link }}" target="_blank" class="btn btn-sm btn-outline-primary">
                             <i class="bx bx-link-external"></i> Buka Surat di Google Drive
                         </a>
+                        <span class="text-muted ms-2" style="font-size: 0.85rem;">
+                            (Ditambahkan oleh: <strong>{{ $data->user?->name ?? 'Sistem' }}</strong>)
+                        </span>
+                    </dd>
+                @endif
+
+                {{-- ========================================== --}}
+                {{-- TAMBAHAN: Tampilkan Lampiran File & Pengunggahnya --}}
+                {{-- ========================================== --}}
+                @if ($data->attachments->isNotEmpty())
+                    <dt class="col-sm-3">{{ __('model.letter.attachment') }}</dt>
+                    <dd class="col-sm-9">
+                        <ul class="list-unstyled mb-0">
+                            @foreach ($data->attachments as $attachment)
+                                <li class="mb-2 d-flex align-items-center">
+                                    <a href="{{ asset('storage/attachments/' . $attachment->filename) }}" target="_blank"
+                                        class="btn btn-sm btn-outline-secondary">
+                                        <i class="bx bx-file"></i> {{ $attachment->filename }}
+                                    </a>
+                                    <span class="text-muted ms-2" style="font-size: 0.85rem;">
+                                        (Diunggah oleh: <strong>{{ $attachment->user?->name ?? 'Sistem' }}</strong>)
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
                     </dd>
                 @endif
 
             </dl>
         </div>
     </x-letter-card>
+
 @endsection
